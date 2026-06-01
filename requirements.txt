@@ -1,0 +1,20 @@
+# Install PyTorch (CUDA 12.8+ for RTX 50 series / sm_120) FIRST, then install this file:
+#
+# RTX 5070 Ti (Blackwell sm_120) — use cu128 or cu130:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+#
+# Older GPUs (RTX 30/40 series) — cu126 also works:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+#
+#   pip install -r requirements.txt
+
+transformers>=4.46.0
+peft>=0.13.0
+trl>=0.12.0
+datasets>=3.0.0
+bitsandbytes>=0.44.0
+accelerate>=1.0.0
+pyyaml>=6.0
+sentencepiece>=0.2.0
+protobuf>=5.0.0
+safetensors>=0.4.0

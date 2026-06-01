@@ -1,0 +1,25 @@
+services:
+  lora-demo:
+    build: .
+    image: lora-qwen-demo:latest
+    container_name: lora-qwen-demo
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_HOME=/app/.cache/huggingface
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+      - hf_cache:/app/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Example: docker compose run --rm lora-demo python scripts/train_lora.py
+    command: ["python", "scripts/prepare_dataset.py"]
+
+volumes:
+  hf_cache:

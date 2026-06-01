@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+outputs/
+models/
+*.safetensors
+*.bin
+*.gguf
+.cache/
+wandb/
+*.md
+!README.md

@@ -1,0 +1,22 @@
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+*.log
+
+# Model weights & outputs (local only, do not upload)
+outputs/
+models/
+*.safetensors
+*.bin
+*.gguf
+.cache/
+llama.cpp/
+
+# IDE
+.idea/
+.vscode/
+*.swp

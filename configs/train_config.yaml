@@ -1,0 +1,50 @@
+# LoRA fine-tuning config — tuned for RTX 5070 Ti Laptop (12GB VRAM)
+# Base model aligns with Ollama qwen2.5:3b (Qwen2.5-3B-Instruct)
+
+model:
+  name: "Qwen/Qwen2.5-3B-Instruct"
+  trust_remote_code: true
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_use_double_quant: true
+
+training:
+  output_dir: "./outputs/lora_adapter"
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  max_seq_length: 512
+  warmup_ratio: 0.03
+  logging_steps: 5
+  save_strategy: "epoch"
+  save_total_limit: 2
+  gradient_checkpointing: true
+  optim: "paged_adamw_8bit"
+  lr_scheduler_type: "cosine"
+  seed: 42
+
+data:
+  train_file: "./data/train.jsonl"
+  val_split_ratio: 0.1
+
+export:
+  merged_dir: "./outputs/merged_model"
